@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blanc Studios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    :root {
+      --white: #fff;
+      --black: #181818;
+      --dark-bg: #0a0a0a;
+      --gray-800: #212121;
+      --gray-600: #333;
+      --gray-400: #555;
+      --gray-300: #bbb;
+      --accent: #fff;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: var(--dark-bg);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: hidden;
+      transition: filter .22s cubic-bezier(.4,1,.5,1);
+    }
+    /* Home nav button fixed left top */
+    .home-nav {
+      position: fixed;
+      top: 30px;
+      left: 44px;
+      display: flex;
+      align-items: center;
+      z-index: 99;
+      transition: filter .22s cubic-bezier(.4,1,.5,1);
+    }
+    @media (max-width: 700px) {
+      .home-nav { top: 17px; left: 14px;}
+    }
+    .home-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--white);
+      font-size: 1.56em;
+      padding: 2px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .12s;
+    }
+    .home-btn:focus,
+    .home-btn:hover {
+      background: var(--gray-800);
+    }
+    /* Only logo display */
+    .blanc-hero {
+      width: 100vw;
+      height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: var(--dark-bg);
+      transition: filter .22s cubic-bezier(.4,1,.5,1);
+    }
+    .logo-solo {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      align-items: center;
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: 0.045em;
+      color: var(--white);
+      user-select: none;
+      margin-bottom: 0.1em;
+    }
+    .user-nav {
+      position: fixed;
+      top: 30px;
+      right: 44px;
+      display: flex;
+      align-items: center;
+      gap: 1.3em;
+      z-index: 100;
+      /* Do not blur with logout modal! */
+      transition: filter .22s cubic-bezier(.4,1,.5,1);
+    }
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--white);
+      font-size: 1.56em;
+      padding: 2px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .12s;
+    }
+    .icon-btn:focus,
+    .icon-btn:hover {
+      background: var(--gray-800);
+    }
+    /* Panel styling when open */
+    .panel-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 15, 22, 0.70);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadein .15s;
+      transition: filter .22s cubic-bezier(.4,1,.5,1);
+    }
+    .panel-container {
+      background: var(--gray-800);
+      border-radius: 17px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 1.5px 6px rgba(0,0,0,0.17);
+      padding: 40px 30px 32px 30px;
+      min-width: 320px;
+      max-width: 98vw;
+      width: 355px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      border: 1.5px solid var(--gray-400);
+      position: relative;
+      animation: slideup .13s;
+    }
+    /* Panel close btn */
+    .panel-close-btn {
+      position: absolute;
+      top: 17px; right: 16px;
+      background: none;
+      border: none;
+      color: var(--gray-300);
+      font-size: 1.6em;
+      cursor: pointer;
+      transition: color .1s;
+    }
+    .panel-close-btn:hover { color: var(--accent);}
+    /* Panel logo */
+    .panel-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 2rem;
+      gap: 9px;
+      color: var(--accent);
+      margin-bottom: 0.15em;
+      user-select: none;
+    }
+    /* Tabs for panel */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 2em;
+      margin-bottom: 1.7em;
+      margin-top: 12px;
+    }
+    .tab {
+      background: none;
+      border: none;
+      font: inherit;
+      padding: 0.25em 1.2em 0.5em 1.2em;
+      font-weight: 600;
+      cursor: pointer;
+      color: #c4c8d0;
+      border-bottom: 2.5px solid transparent;
+      transition: color .12s, border-bottom .13s;
+      font-size: 1.06em;
+    }
+    .tab.active {
+      color: var(--accent);
+      border-bottom: 2.5px solid var(--accent);
+    }
+    .form-group {
+      position: relative;
+      margin-bottom: 1.13em;
+      width: 100%;
+      max-width: 100%;
+    }
+    .form-group input {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 1em 2.8em 1em 3.1em;
+      border: 1.5px solid var(--gray-600);
+      outline: none;
+      border-radius: 10px;
+      background: var(--dark-bg);
+      color: var(--white);
+      font-size: 1.07em;
+      transition: border-color .15s, background .17s;
+      /* Remove glow on autofill */
+      -webkit-box-shadow: 0 0 0 100px var(--dark-bg) inset !important;
+      box-shadow: 0 0 0 100px var(--dark-bg) inset !important;
+    }
+    .form-group input:focus {
+      border-color: var(--accent);
+      background: var(--gray-800);
+      color: var(--accent);
+    }
+    .form-group .icon {
+      position: absolute;
+      left: 1.05em;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--white); /* Make icon white */
+      pointer-events: none;
+      height: 1.1em;   /* Adjust smaller icon */
+      width: 1.1em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .form-group .toggle-pass {
+      position: absolute;
+      right: 0.65em;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      color: var(--white) !important;
+      background: none;
+      border: none;
+      font-size: 1.18em;
+      line-height: 1;
+      padding: 2.5px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      height: 34px;
+      width: 30px;
+      transition: background .13s;
+    }
+    .form-group .toggle-pass:focus,
+    .form-group .toggle-pass:hover {
+      background: var(--gray-600);
+    }
+    .form-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    button.app-btn {
+      padding: 0.85em 0;
+      font-size: 1.08em;
+      border: none;
+      background: var(--accent);
+      color: #17181c;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 2px 8px 0 rgba(16,16,20,0.19);
+      transition: background .17s, color .12s;
+    }
+    button.app-btn:active {
+      background: #7ba4ea;
+      color: #101014;
+    }
+    .error-msg {
+      background: #2a232e;
+      color: #ff7f90;
+      padding: 0.61em 1em;
+      border-radius: 8px;
+      margin-top: 0.4em;
+      margin-bottom: 0.4em;
+      font-size: 0.97em;
+      border: 1px solid #661f36;
+    }
+    .panel-loggedin {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .panel-loggedin .form-actions { margin-top: 8px;}
+    .output-section {
+      margin: 42px auto 0 auto;
+      padding: 2em;
+      background: var(--gray-800);
+      border-radius: 14px;
+      box-shadow: 0 1.5px 6px rgba(0,0,0,0.15);
+      border: 1px solid var(--gray-400);
+      max-width: 430px;
+      width: 96%;
+      word-break: break-all;
+      font-size: 1em;
+      color: var(--gray-300);
+      min-height: 80px;
+    }
+    /*--- LOGOUT MODAL ---*/
+    .logout-modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 9999;
+      background: rgba(15, 15, 22, 0.74);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      animation: fadein .19s;
+      /* Light blur for background only, not full bg (menu is above z-index) */
+      backdrop-filter: blur(2.5px);
+      transition: backdrop-filter .22s cubic-bezier(.4,1,.5,1);
+    }
+    .logout-modal-overlay.active {
+      display: flex;
+    }
+    .logout-modal {
+      background: var(--gray-800);
+      color: var(--accent);
+      border-radius: 15px;
+      padding: 33px 30px 27px 30px;
+      min-width: 288px;
+      max-width: 96vw;
+      box-shadow: 0 10px 38px rgba(0,0,0,.48), 0 1.5px 6px rgba(0,0,0,0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      border: 1.5px solid var(--gray-400);
+      animation: slideup .14s;
+      font-size: 1.11em;
+    }
+    .logout-modal-title {
+      font-weight: bold;
+      font-size: 1.26em;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .logout-modal-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 13px;
+      width: 100%;
+      justify-content: center;
+    }
+    .logout-modal-btn {
+      background: var(--accent);
+      color: #101014;
+      border: none;
+      padding: 0.63em 1.62em;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1.04em;
+      cursor: pointer;
+      transition: background .13s, color .11s;
+      box-shadow: 0 2px 8px 0 rgba(16,16,20,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2em;
+    }
+    .logout-modal-btn:active {
+      background: #7ba4ea;
+      color: #101014;
+    }
+    .logout-modal-btn.cancel {
+      background: var(--gray-600);
+      color: var(--accent);
+    }
+    /* MODIFIED - Only blur content, not .user-nav, when logout-modal is open */
+    .blurred-bg {
+      filter: blur(2.5px) grayscale(.04) brightness(.98); /* lighter blur */
+      -webkit-filter: blur(2.5px) grayscale(.04) brightness(.98);
+      pointer-events: none !important;
+      user-select: none;
+      transition: filter .22s cubic-bezier(.4,1,.5,1);
+    }
+    @media (max-width: 700px) {
+      .blanc-hero { font-size: 1.1em; }
+      .user-nav { top: 17px; right: 14px;}
+      .panel-container { min-width: 98vw; width: 99vw;}
+      .output-section { max-width: 99vw; padding: 1em;}
+      .logout-modal { min-width: 98vw; width: 99vw;}
+    }
+    input[type="password"]::-ms-reveal,
+    input[type="password"]::-ms-clear {
+      display: none;
+    }
+    /* Animations */
+    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideup { from {transform: translateY(32px);} to {transform: translateY(0);} }
+    /* --- ICON LOGOUT BTNS --- */
+    .logout-modal-btn.icon-only {
+      padding: 0.63em 0.9em;
+      font-size: 1.35em;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 100px;
+      box-shadow: 0 2px 8px 0 rgba(16,16,20,0.14);
+      line-height: 1;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+    }
+    .logout-modal-btn.icon-only.cancel {
+      background: var(--gray-600);
+      color: var(--accent);
+    }
+    .logout-modal-btn.icon-only:active {
+      background: #7ba4ea;
+      color: #101014;
+    }
+    .logout-modal-btn.icon-only.cancel:active {
+      background: #555;
+      color: #fff;
+    }
+    /* English Lessons Section */
+    .lessons-section {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      display: none;
+    }
+    .lessons-section.active {
+      display: block;
+    }
+    .lessons-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .lessons-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .lessons-subtitle {
+      font-size: 1.1rem;
+      color: var(--gray-300);
+    }
+    /* Category Selection */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .category-card {
+      background: var(--gray-800);
+      border: 1.5px solid var(--gray-400);
+      border-radius: 14px;
+      padding: 25px;
+      cursor: pointer;
+      transition: transform .15s, border-color .15s, background .15s;
+      text-align: center;
+    }
+    .category-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--gray-600);
+    }
+    .category-card h4 {
+      color: var(--accent);
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .category-card p {
+      color: var(--gray-300);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    /* Multiple Choice Questions */
+    .options-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .option-item {
+      background: var(--dark-bg);
+      border: 1.5px solid var(--gray-600);
+      border-radius: 10px;
+      padding: 12px 18px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .option-item:hover {
+      border-color: var(--accent);
+      background: var(--gray-800);
+    }
+    .option-item.selected {
+      border-color: var(--accent);
+      background: var(--gray-800);
+    }
+    .option-item.correct {
+      border-color: #4ade80;
+      background: rgba(74, 222, 128, 0.15);
+    }
+    .option-item.incorrect {
+      border-color: #f87171;
+      background: rgba(248, 113, 113, 0.15);
+    }
+    .option-label {
+      color: var(--accent);
+      font-weight: 600;
+      min-width: 30px;
+    }
+    .option-text {
+      color: var(--white);
+      flex: 1;
+    }
+    /* Dropdown Questions */
+    .question-select {
+      width: 100%;
+      padding: 12px 18px;
+      border: 1.5px solid var(--gray-600);
+      border-radius: 10px;
+      background: var(--dark-bg);
+      color: var(--white);
+      font-size: 1rem;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: border-color .15s, background .17s;
+      box-sizing: border-box;
+    }
+    .question-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--gray-800);
+    }
+    .question-select.correct {
+      border-color: #4ade80;
+      background: rgba(74, 222, 128, 0.1);
+    }
+    .question-select.incorrect {
+      border-color: #f87171;
+      background: rgba(248, 113, 113, 0.1);
+    }
+    .back-to-categories-btn {
+      margin-bottom: 20px;
+    }
+    .lesson-card {
+      background: var(--gray-800);
+      border-radius: 14px;
+      padding: 35px;
+      margin-bottom: 30px;
+      border: 1.5px solid var(--gray-400);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .lesson-card h3 {
+      color: var(--accent);
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .question-item {
+      margin-bottom: 25px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--gray-600);
+    }
+    .question-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .question-text {
+      color: var(--white);
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+    .question-input {
+      width: 100%;
+      padding: 12px 18px;
+      border: 1.5px solid var(--gray-600);
+      border-radius: 10px;
+      background: var(--dark-bg);
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 10px;
+      transition: border-color .15s, background .17s;
+      box-sizing: border-box;
+    }
+    .question-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--gray-800);
+    }
+    .question-input.correct {
+      border-color: #4ade80;
+      background: rgba(74, 222, 128, 0.1);
+    }
+    .question-input.incorrect {
+      border-color: #f87171;
+      background: rgba(248, 113, 113, 0.1);
+    }
+    .explanation {
+      margin-top: 10px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .explanation.show {
+      display: block;
+    }
+    .explanation.correct {
+      background: rgba(74, 222, 128, 0.15);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+    }
+    .explanation.incorrect {
+      background: rgba(248, 113, 113, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.3);
+    }
+    .score-panel {
+      background: var(--gray-800);
+      border-radius: 14px;
+      padding: 25px;
+      margin-bottom: 30px;
+      border: 1.5px solid var(--gray-400);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .score-item {
+      text-align: center;
+    }
+    .score-label {
+      color: var(--gray-300);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    .score-value {
+      color: var(--accent);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .score-value.points {
+      color: #4ade80;
+    }
+    .score-value.percentage {
+      color: #60a5fa;
+    }
+    .score-value.mistakes {
+      color: #f87171;
+    }
+    .lesson-actions {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+    .lesson-btn {
+      padding: 0.85em 2em;
+      font-size: 1.08em;
+      border: none;
+      background: var(--accent);
+      color: #17181c;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 2px 8px 0 rgba(16,16,20,0.19);
+      transition: background .17s, color .12s;
+    }
+    .lesson-btn:active {
+      background: #7ba4ea;
+      color: #101014;
+    }
+    .lesson-btn.secondary {
+      background: var(--gray-600);
+      color: var(--accent);
+    }
+    .lesson-btn.secondary:active {
+      background: #555;
+      color: #fff;
+    }
+    .lessons-nav-btn {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 91;
+    }
+    .lessons-nav-btn .lesson-link-btn {
+      background: var(--gray-800);
+      border: 1.5px solid var(--gray-400);
+      color: var(--accent);
+      padding: 12px 24px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: background .17s, border-color .15s, transform .1s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lessons-nav-btn .lesson-link-btn:hover {
+      background: var(--gray-600);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .lessons-nav-btn .lesson-link-btn:active {
+      transform: translateY(0);
+    }
+    /* Categories Grid */
+    .categories-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .category-card {
+      background: var(--gray-800);
+      border: 1.5px solid var(--gray-400);
+      border-radius: 14px;
+      padding: 25px;
+      cursor: pointer;
+      transition: all .2s;
+      text-align: center;
+    }
+    .category-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .category-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: var(--accent);
+    }
+    .category-title {
+      color: var(--accent);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .category-description {
+      color: var(--gray-300);
+      font-size: 0.95rem;
+    }
+    /* Multiple Choice Questions */
+    .options-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 15px;
+    }
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      background: var(--dark-bg);
+      border: 1.5px solid var(--gray-600);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all .15s;
+      color: var(--white);
+    }
+    .option-label:hover {
+      background: var(--gray-800);
+      border-color: var(--gray-400);
+    }
+    .option-label.correct {
+      background: rgba(74, 222, 128, 0.15);
+      border-color: #4ade80;
+      color: #86efac;
+    }
+    .option-label.incorrect {
+      background: rgba(248, 113, 113, 0.15);
+      border-color: #f87171;
+      color: #fca5a5;
+    }
+    .option-radio {
+      margin-right: 12px;
+      cursor: pointer;
+    }
+    /* Custom Dropdown Questions */
+    .custom-dropdown {
+      position: relative;
+      width: 100%;
+      margin-top: 15px;
+    }
+    .custom-dropdown-trigger {
+      width: 100%;
+      padding: 12px 18px;
+      padding-right: 45px;
+      border: 1.5px solid var(--gray-600);
+      border-radius: 10px;
+      background: var(--dark-bg);
+      color: var(--white);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: border-color .15s, background .17s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+    }
+    .custom-dropdown-trigger:hover {
+      background: var(--gray-800);
+      border-color: var(--gray-400);
+    }
+    .custom-dropdown-trigger:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: var(--gray-800);
+    }
+    .custom-dropdown-trigger.correct {
+      border-color: #4ade80;
+      background-color: rgba(74, 222, 128, 0.1);
+    }
+    .custom-dropdown-trigger.incorrect {
+      border-color: #f87171;
+      background-color: rgba(248, 113, 113, 0.1);
+    }
+    .custom-dropdown-trigger .dropdown-arrow {
+      position: absolute;
+      right: 15px;
+      color: var(--white);
+      transition: transform .2s;
+      pointer-events: none;
+    }
+    .custom-dropdown-trigger.open .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+    .custom-dropdown-trigger .dropdown-value {
+      flex: 1;
+      text-align: left;
+    }
+    .custom-dropdown-trigger .dropdown-placeholder {
+      color: var(--gray-300);
+    }
+    .custom-dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 5px;
+      background: var(--gray-800);
+      border: 1.5px solid var(--gray-400);
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 1000;
+      display: none;
+      max-height: 250px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .custom-dropdown-menu.show {
+      display: block;
+      animation: fadein .15s;
+    }
+    .custom-dropdown-option {
+      padding: 12px 18px;
+      cursor: pointer;
+      color: var(--white);
+      transition: background .15s;
+      border-bottom: 1px solid var(--gray-600);
+    }
+    .custom-dropdown-option:last-child {
+      border-bottom: none;
+    }
+    .custom-dropdown-option:hover {
+      background: var(--gray-600);
+    }
+    .custom-dropdown-option.selected {
+      background: var(--dark-bg);
+      color: var(--accent);
+    }
+    .back-to-categories-btn {
+      margin-bottom: 20px;
+      padding: 0.63em 0.9em;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+    .back-to-categories-btn i {
+      margin: 0;
+    }
+    @media (max-width: 700px) {
+      .lessons-nav-btn {
+        margin-top: 30px;
+      }
+      .lessons-title {
+        font-size: 2rem;
+      }
+      .lesson-card {
+        padding: 25px 20px;
+      }
+      .score-panel {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .lesson-actions {
+        flex-direction: column;
+      }
+      .lesson-btn {
+        width: 100%;
+      }
+      .categories-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Home button absolutely on top left -->
+  <div class="home-nav" id="home-nav">
+    <button class="home-btn" id="home-btn" aria-label="Kezdőlap" title="Kezdőlap">
+      <i data-feather="home"></i>
+    </button>
+  </div>
+  <div class="user-nav" id="user-nav">
+    <!-- Nav buttons are dynamically rendered by JS -->
+  </div>
+  <div class="blanc-hero" id="hero">
+    <span class="logo-solo">
+      <svg width="38" height="38" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15.4" stroke="#fff" stroke-width="1.2"/><rect x="9.5" y="10.5" width="13" height="11" rx="4" stroke="#fff" stroke-width="1.2"/></svg>
+      Blanc Studios
+    </span>
+    <!-- Lessons Navigation Button -->
+    <div class="lessons-nav-btn" id="lessons-nav-btn">
+      <button class="lesson-link-btn" id="show-lessons-btn">
+        <i data-feather="book-open"></i>
+        English Lessons
+      </button>
+    </div>
+  </div>
+  <!-- English Lessons Section -->
+  <div class="lessons-section" id="lessons-section">
+    <div class="lessons-header">
+      <h1 class="lessons-title">English Lessons</h1>
+      <p class="lessons-subtitle">Practice your English skills with interactive exercises</p>
+    </div>
+    
+    <!-- Category Selection Screen -->
+    <div id="categories-screen">
+      <div class="categories-container" id="categories-container">
+        <!-- Categories will be populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Lesson Screen (hidden by default) -->
+    <div id="lesson-screen" style="display: none;">
+      <!-- Score Panel -->
+      <div class="score-panel" id="score-panel">
+        <div class="score-item">
+          <div class="score-label">Points</div>
+          <div class="score-value points" id="points-display">0</div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">Percentage</div>
+          <div class="score-value percentage" id="percentage-display">0%</div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">Mistakes</div>
+          <div class="score-value mistakes" id="mistakes-display">0</div>
+        </div>
+      </div>
+
+      <!-- Lesson Card -->
+      <div class="lesson-card" id="lesson-card">
+        <button class="lesson-btn secondary back-to-categories-btn" id="back-to-categories-btn" aria-label="Back to Categories" title="Back to Categories">
+          <i data-feather="arrow-left"></i>
+        </button>
+        <h3 id="lesson-title">Lesson</h3>
+        <div id="questions-container">
+          <!-- Questions will be populated by JavaScript -->
+        </div>
+        <div class="lesson-actions">
+          <button class="lesson-btn" id="check-answers-btn">Check Answers</button>
+          <button class="lesson-btn secondary" id="reset-lesson-btn">Reset</button>
+          <button class="lesson-btn secondary" id="back-to-home-btn">Back to Home</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Auth/Register/Login Panel (hidden by default, shown as overlay) -->
+  <div id="panel-overlay" class="panel-overlay" style="display:none;">
+    <div class="panel-container">
+      <button class="panel-close-btn" id="close-panel" aria-label="Bezárás"><i data-feather="x"></i></button>
+      <div class="panel-logo">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15.4" stroke="#fff" stroke-width="1.2"/><rect x="9.5" y="10.5" width="13" height="11" rx="4" stroke="#fff" stroke-width="1.2"/></svg>
+        Blanc Studios
+      </div>
+      <div class="tabs">
+        <button class="tab active" id="tab-login">Log in</button>
+        <button class="tab" id="tab-register">Sign in</button>
+      </div>
+      <!-- Login Form -->
+      <form id="login-form" autocomplete="on">
+        <div id="login-error" class="error-msg" style="display:none;"></div>
+        <div class="form-group">
+          <span class="icon"><i data-feather="user"></i></span>
+          <input type="text" id="login-username" placeholder="Username" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <span class="icon"><i data-feather="lock"></i></span>
+          <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password" />
+          <button type="button" class="icon-btn toggle-pass" id="login-toggle-pass" tabindex="-1" aria-label="Show/Hide password" title="Mutat/Elrejt jelszó"><i data-feather="eye"></i></button>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="app-btn">Log in</button>
+        </div>
+      </form>
+      <!-- Register Form -->
+      <form id="register-form" style="display:none" autocomplete="on">
+        <div id="register-error" class="error-msg" style="display:none;"></div>
+        <div class="form-group">
+          <span class="icon"><i data-feather="user"></i></span>
+          <input type="text" id="register-username" placeholder="Username" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <span class="icon"><i data-feather="lock"></i></span>
+          <input type="password" id="register-password" placeholder="Password" required autocomplete="new-password" />
+          <button type="button" class="icon-btn toggle-pass" id="register-toggle-pass" tabindex="-1" aria-label="Show/Hide password" title="Mutat/Elrejt jelszó"><i data-feather="eye"></i></button>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="app-btn">Sign in</button>
+        </div>
+      </form>
+      <div id="loggedin" class="panel-loggedin" style="display:none;">
+        <div style="text-align:center;margin-bottom:18px;">
+          <strong id="welcome-name"></strong>
+          <span style="font-size:1.05em;color:#AEB8CA;">Hello, welcome to Blanc Studios!</span>
+        </div>
+        <div class="form-actions">
+          <button class="app-btn" id="logout-btn">Log out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Logout Confirm Modal -->
+  <div id="logout-modal-overlay" class="logout-modal-overlay">
+    <div class="logout-modal">
+      <div class="logout-modal-title">
+        Are you sure you want to log out?
+      </div>
+      <div class="logout-modal-actions">
+        <button id="logout-confirm-btn" class="logout-modal-btn icon-only" aria-label="Igen, kijelentkezem" title="Igen, kijelentkezem">
+          <i data-feather="check"></i>
+        </button>
+        <button id="logout-cancel-btn" class="logout-modal-btn icon-only cancel" aria-label="Mégsem" title="Mégsem">
+          <i data-feather="x"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Output for admin/test only -->
+  <div class="output-section" id="output" style="display:none;">Loading...</div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-analytics.js";
+    import { getDatabase, ref, set, get, onValue, child, update } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+    // Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyAHIZSL__fywOUf4wjIBgrdcOb891TvGmI",
+      authDomain: "web123-7a741.firebaseapp.com",
+      databaseURL: "https://web123-7a741-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "web123-7a741",
+      storageBucket: "web123-7a741.firebasestorage.app",
+      messagingSenderId: "165816225508",
+      appId: "1:165816225508:web:c327f64b887bee40cde6f1",
+      measurementId: "G-JNCEQYWM0D"
+    };
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getDatabase(app);
+
+    // --- USER LOGIN STATE (use localStorage to "remember user" for session only) ---
+    let currentUser = null;
+
+    // UI refs
+    const homeBtn = document.getElementById('home-btn');
+    const userNav = document.getElementById('user-nav');
+    const hero = document.getElementById('hero');
+    const panelOverlay = document.getElementById('panel-overlay');
+    const closePanelBtn = document.getElementById('close-panel');
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const loginError = document.getElementById('login-error');
+    const registerError = document.getElementById('register-error');
+    const loggedinDiv = document.getElementById('loggedin');
+    const welcomeName = document.getElementById('welcome-name');
+    const output = document.getElementById('output');
+    const logoutBtn = document.getElementById('logout-btn');
+    const logoutModalOverlay = document.getElementById('logout-modal-overlay');
+    const logoutConfirmBtn = document.getElementById('logout-confirm-btn');
+    const logoutCancelBtn = document.getElementById('logout-cancel-btn');
+
+    // --- BLUR LOGIC UTILS ---
+    function blurAll(show, exceptEl = null) {
+      // Blur everything EXCEPT the userNav (menu) and exceptEl (modal)
+      // Blur only hero, panelOverlay, and output -- menu/userNav remains sharp on logout modal
+      hero.classList.toggle("blurred-bg", show);
+      panelOverlay.classList.toggle("blurred-bg", show);
+      output.classList.toggle("blurred-bg", show);
+      // Optionally: fallback for body-level blur if wanted
+      // document.body.classList.toggle('blurred-bg', show);
+      if (exceptEl) {
+        exceptEl.classList.remove("blurred-bg");
+      }
+      // ENSURE user-nav is never blurred:
+      userNav.classList.remove("blurred-bg");
+    }
+
+    // --- LOGOUT MODAL function ---
+    function showLogoutModal() {
+      blurAll(true, logoutModalOverlay);
+      logoutModalOverlay.classList.add('active');
+      setTimeout(() => { logoutConfirmBtn.focus(); }, 40);
+    }
+    function hideLogoutModal() {
+      blurAll(false);
+      logoutModalOverlay.classList.remove('active');
+    }
+
+    function hidePanel() {
+      panelOverlay.style.display = 'none';
+      loginError.style.display = 'none';
+      registerError.style.display = 'none';
+      loginForm.reset();
+      registerForm.reset();
+      activateTab('login');
+    }
+
+    // Show panel and tab (only if NOT logged in)
+    function showPanel(tab) {
+      if (currentUser) return; // Don't show panel if logged in
+      panelOverlay.style.display = '';
+      activateTab(tab);
+      loginForm.style.display = (tab === 'login') ? '' : 'none';
+      registerForm.style.display = (tab === 'register') ? '' : 'none';
+      loggedinDiv.style.display = 'none';
+      setTimeout(() => {
+        const focusInput = tab === "login"
+          ? document.getElementById('login-username')
+          : document.getElementById('register-username');
+        if (focusInput) { focusInput.focus(); }
+      }, 80);
+    }
+
+    // Show/hide nav buttons based on login state
+    function updateUserNav(state) {
+      // Always check that currentUser is not null/empty-like string
+      if (state === "logged-in" && typeof currentUser === "string" && currentUser.trim() !== "") {
+        userNav.innerHTML = `<button class="icon-btn" id="logout-btn-nav" aria-label="Kijelentkezés" title="Kijelentkezés"><i data-feather="log-out"></i></button>`;
+        feather.replace();
+        document.getElementById('logout-btn-nav').onclick = () => showLogoutModal();
+      } else {
+        userNav.innerHTML = `
+          <button class="icon-btn" id="open-register" aria-label="Regisztráció" title="Regisztráció">
+            <i data-feather="user-plus"></i>
+          </button>
+          <button class="icon-btn" id="open-login" aria-label="Bejelentkezés" title="Bejelentkezés">
+            <i data-feather="log-in"></i>
+          </button>
+        `;
+        feather.replace();
+        document.getElementById('open-login').onclick = () => showPanel('login');
+        document.getElementById('open-register').onclick = () => showPanel('register');
+      }
+      // Do not let user-nav be blurred regardless of UI state
+      userNav.classList.remove("blurred-bg");
+    }
+
+    // Print the home after login (show just Blanc Studios hero, nav: only logout)
+    function showHeroHome() {
+      panelOverlay.style.display = 'none';
+      hero.style.display = '';
+      output.style.display = (window.location.hostname === "localhost") ? "" : "none";
+    }
+
+    function showLoggedIn(user) {
+      currentUser = user.username;
+      updateUserNav("logged-in");
+      showHeroHome();
+    }
+
+    // --- LOGOUT confirm actions ---
+    function confirmLogoutActions() {
+      currentUser = null;
+      localStorage.removeItem('blanc_current_user');
+      hidePanel();
+      updateUserNav("guest");
+      hero.style.display = '';
+      output.style.display = 'none';
+      loginForm.reset();
+      registerForm.reset();
+      hideLogoutModal();
+    }
+
+    logoutConfirmBtn.addEventListener("click", () => {
+      confirmLogoutActions();
+    });
+    logoutCancelBtn.addEventListener("click", () => {
+      hideLogoutModal();
+    });
+    logoutModalOverlay.addEventListener("mousedown", (e) => {
+      if (e.target === logoutModalOverlay) hideLogoutModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (logoutModalOverlay.classList.contains('active') && (e.key === "Escape" || e.key === "Esc")) {
+        hideLogoutModal();
+      }
+    });
+
+    // Called when clicking logout anywhere
+    function doLogout() {
+      showLogoutModal();
+    }
+
+    // If the user already had a session, restore it (demo - not secure!)
+    function tryRestoreSession() {
+      const saved = localStorage.getItem('blanc_current_user');
+      // Only set currentUser if saved is a real, non-empty string.
+      if (typeof saved === "string" && saved.trim() !== "") {
+        currentUser = saved;
+        updateUserNav("logged-in");
+        showHeroHome();
+      } else {
+        currentUser = null; // explicitly clear possible bad state
+        updateUserNav("guest");
+      }
+    }
+    tryRestoreSession();
+
+    // Panel triggers (set up for non-logged in only)
+    function setPanelTriggers() {
+      if (!currentUser || (typeof currentUser === "string" && currentUser.trim() === "")) {
+        const openLoginBtn = document.getElementById('open-login');
+        const openRegisterBtn = document.getElementById('open-register');
+        if (openLoginBtn) openLoginBtn.onclick = () => showPanel('login');
+        if (openRegisterBtn) openRegisterBtn.onclick = () => showPanel('register');
+      }
+      // Always ensure menu nav is NOT blurred
+      userNav.classList.remove("blurred-bg");
+    }
+    setPanelTriggers();
+
+    closePanelBtn.onclick = hidePanel;
+    panelOverlay.addEventListener('mousedown', function(e) {
+      if (e.target === panelOverlay) hidePanel();
+    });
+    document.addEventListener('keydown', e => {
+      if (
+        panelOverlay.style.display !== 'none' &&
+        (e.key === "Escape" || e.key === "Esc")
+      ) hidePanel();
+    });
+
+    // TAB SWITCH
+    function activateTab(tab) {
+      if (tab === 'login') {
+        tabLogin.classList.add('active');
+        tabRegister.classList.remove('active');
+        loginForm.style.display = '';
+        registerForm.style.display = 'none';
+        loginError.style.display = 'none';
+        registerError.style.display = 'none';
+      } else {
+        tabLogin.classList.remove('active');
+        tabRegister.classList.add('active');
+        loginForm.style.display = 'none';
+        registerForm.style.display = '';
+        loginError.style.display = 'none';
+        registerError.style.display = 'none';
+      }
+    }
+    tabLogin.addEventListener('click', (e) => { e.preventDefault(); activateTab('login'); });
+    tabRegister.addEventListener('click', (e) => { e.preventDefault(); activateTab('register'); });
+
+    // Password show/hide
+    function setupPassToggle(inputId, btnId) {
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      btn.addEventListener('click', () => {
+        if (input.type === "password") {
+          input.type = "text";
+          btn.innerHTML = '<i data-feather="eye-off"></i>';
+        } else {
+          input.type = "password";
+          btn.innerHTML = '<i data-feather="eye"></i>';
+        }
+        feather.replace();
+      });
+    }
+    setupPassToggle("login-password", "login-toggle-pass");
+    setupPassToggle("register-password", "register-toggle-pass");
+
+    function normUser(username) {
+      return username.trim().toLowerCase();
+    }
+
+    // Registration
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      registerError.style.display = 'none';
+      const username = normUser(document.getElementById('register-username').value);
+      const password = document.getElementById('register-password').value;
+
+      if (username.length < 3) {
+        registerError.style.display = '';
+        registerError.textContent = "Username must be at least 3 characters!";
+        return;
+      }
+      if (password.length < 5) {
+        registerError.style.display = '';
+        registerError.textContent = "Password must be at least 5 characters.";
+        return;
+      }
+
+      const usersRef = ref(db, 'users');
+      const snap = await get(child(usersRef, username));
+      if (snap.exists()) {
+        registerError.style.display = '';
+        registerError.textContent = "This username is already taken.";
+        return;
+      }
+
+      const hash = await digestMessage(password);
+
+      await set(child(usersRef, username), {
+        username,
+        password: hash,
+        created: new Date().toISOString()
+      });
+
+      registerForm.reset();
+      activateTab('login');
+      loginError.style.display = '';
+      loginError.textContent = "Registration successful, please log in!";
+    });
+
+    // Login
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.style.display = 'none';
+      const username = normUser(document.getElementById('login-username').value);
+      const password = document.getElementById('login-password').value;
+
+      const usersRef = ref(db, 'users');
+      const snap = await get(child(usersRef, username));
+      if (!snap.exists()) {
+        loginError.style.display = '';
+        loginError.textContent = "Invalid username or password.";
+        return;
+      }
+      const userData = snap.val();
+      const hash = await digestMessage(password);
+
+      if (hash !== userData.password) {
+        loginError.style.display = '';
+        loginError.textContent = "Invalid username or password.";
+        return;
+      }
+
+      // Save login session (e.g. to localStorage)
+      localStorage.setItem('blanc_current_user', userData.username);
+
+      // Show logged-in UI (don't show panel, just home)
+      showLoggedIn(userData);
+    });
+
+    // Logout logic (panel) -- show confirm modal
+    logoutBtn.addEventListener('click', function() {
+      showLogoutModal();
+    });
+
+    // Demo password hash
+    async function digestMessage(message) {
+      const msgUint8 = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      return hashHex;
+    }
+    function loadOutput() {
+      const usersRef = ref(db, 'users');
+      onValue(usersRef, (snapshot) => {
+        const data = snapshot.val();
+        output.textContent = JSON.stringify(data, null, 2) || "{}";
+      });
+    }
+    // Init icons everywhere
+    feather.replace();
+
+    // Home button click: always reset to home main screen
+    homeBtn.addEventListener('click', () => {
+      // Hide login/register panels, make hero visible, show nav accordingly
+      panelOverlay.style.display = 'none';
+      hero.style.display = '';
+      const lsSection = document.getElementById('lessons-section');
+      if (lsSection) lsSection.classList.remove('active');
+      loginForm.style.display = '';
+      registerForm.style.display = 'none';
+      loggedinDiv.style.display = 'none';
+      loginError.style.display = 'none';
+      registerError.style.display = 'none';
+      output.style.display = (window.location.hostname === "localhost") ? "" : "none";
+      updateUserNav(currentUser && typeof currentUser === "string" && currentUser.trim() !== "" ? "logged-in" : "guest");
+    });
+
+    // Observe nav and keep triggers up to date
+    const navObserver = new MutationObserver(() => {
+      setPanelTriggers();
+    });
+    navObserver.observe(userNav, { childList: true });
+
+    // Hide login/register panel if logged in
+    if (typeof currentUser === "string" && currentUser.trim() !== "") {
+      panelOverlay.style.display = 'none';
+      loginForm.style.display = 'none';
+      registerForm.style.display = 'none';
+      loggedinDiv.style.display = 'none';
+      hero.style.display = '';
+      output.style.display = (window.location.hostname === "localhost") ? "" : "none";
+    }
+
+    // ========== ENGLISH LESSONS FUNCTIONALITY ==========
+    const lessonsSection = document.getElementById('lessons-section');
+    const showLessonsBtn = document.getElementById('show-lessons-btn');
+    const backToHomeBtn = document.getElementById('back-to-home-btn');
+    const backToCategoriesBtn = document.getElementById('back-to-categories-btn');
+    const categoriesContainer = document.getElementById('categories-container');
+    const categoriesScreen = document.getElementById('categories-screen');
+    const lessonScreen = document.getElementById('lesson-screen');
+    const questionsContainer = document.getElementById('questions-container');
+    const checkAnswersBtn = document.getElementById('check-answers-btn');
+    const resetLessonBtn = document.getElementById('reset-lesson-btn');
+    const lessonTitle = document.getElementById('lesson-title');
+    const pointsDisplay = document.getElementById('points-display');
+    const percentageDisplay = document.getElementById('percentage-display');
+    const mistakesDisplay = document.getElementById('mistakes-display');
+
+    // Categories and questions data
+    const categories = [
+      {
+        id: 'past-simple',
+        name: 'Past Simple',
+        icon: 'clock',
+        description: 'Learn about actions completed in the past',
+        questions: [
+          {
+            type: 'multiple-choice',
+            question: "What is the past simple form of 'go'?",
+            options: ['a) goes', 'b) went', 'c) going', 'd) gone'],
+            correctAnswer: 'b',
+            explanation: "The past simple form of 'go' is 'went'. It's an irregular verb, so it doesn't follow the standard -ed pattern."
+          },
+          {
+            type: 'fill-in',
+            question: "Complete: I _____ to the store yesterday.",
+            correctAnswer: 'went',
+            explanation: "We use 'went' (past tense of 'go') to describe an action that happened in the past. 'Yesterday' indicates past time."
+          },
+          {
+            type: 'dropdown',
+            question: "She _____ her homework last night.",
+            options: ['did', 'does', 'do', 'done'],
+            correctAnswer: 'did',
+            explanation: "We use 'did' as the past simple form of 'do'. 'Last night' indicates a completed action in the past."
+          },
+          {
+            type: 'multiple-choice',
+            question: "Which sentence is correct?",
+            options: ['a) I was go to school yesterday', 'b) I went to school yesterday', 'c) I go to school yesterday', 'd) I going to school yesterday'],
+            correctAnswer: 'b',
+            explanation: "Option b is correct. 'Went' is the past simple form. We don't use 'was' with the base form of the verb in past simple."
+          },
+          {
+            type: 'fill-in',
+            question: "They _____ (not finish) the project on time.",
+            correctAnswer: "didn't finish",
+            explanation: "For negative past simple, we use 'did not' (didn't) + base form of the verb. 'Didn't finish' is the correct form."
+          }
+        ]
+      },
+      {
+        id: 'present-perfect',
+        name: 'Present Perfect',
+        icon: 'check-circle',
+        description: 'Actions that happened at an unspecified time',
+        questions: [
+          {
+            type: 'multiple-choice',
+            question: "Choose the correct form: I _____ English for five years.",
+            options: ['a) study', 'b) studied', 'c) have studied', 'd) will study'],
+            correctAnswer: 'c',
+            explanation: "We use 'have studied' (present perfect) to describe an action that started in the past and continues to the present. 'For five years' indicates duration."
+          },
+          {
+            type: 'dropdown',
+            question: "She has never _____ to Paris.",
+            options: ['been', 'be', 'being', 'was'],
+            correctAnswer: 'been',
+            explanation: "We use 'has been' (present perfect) with 'she' (third person singular). 'Has never been' means she hasn't visited Paris in her lifetime up to now."
+          },
+          {
+            type: 'fill-in',
+            question: "_____ you ever _____ (see) a shooting star?",
+            correctAnswer: 'have seen',
+            explanation: "We use 'have you ever seen' to ask about experiences in someone's life up to now. 'Ever' emphasizes 'at any time in your life'."
+          },
+          {
+            type: 'multiple-choice',
+            question: "Which sentence is correct?",
+            options: ['a) I have saw that movie', 'b) I have see that movie', 'c) I have seen that movie', 'd) I saw that movie yesterday (present perfect)'],
+            correctAnswer: 'c',
+            explanation: "Option c is correct. Present perfect uses 'have/has + past participle'. 'Seen' is the past participle of 'see'. Note: Option d would be correct with past simple, but the question asks for present perfect."
+          },
+          {
+            type: 'dropdown',
+            question: "They have just _____ their lunch.",
+            options: ['finished', 'finish', 'finishing', 'finishes'],
+            correctAnswer: 'finished',
+            explanation: "We use 'have finished' with 'they' (plural). 'Just' indicates a very recent completed action, which is perfect for present perfect tense."
+          }
+        ]
+      },
+      {
+        id: 'present-continuous',
+        name: 'Present Continuous',
+        icon: 'play-circle',
+        description: 'Actions happening right now or currently',
+        questions: [
+          {
+            type: 'fill-in',
+            question: "Right now, I _____ (read) a book.",
+            correctAnswer: "am reading",
+            explanation: "We use 'am reading' (present continuous) to describe an action happening at the moment of speaking. 'Right now' indicates current activity."
+          },
+          {
+            type: 'multiple-choice',
+            question: "What are you _____?",
+            options: ['a) do', 'b) doing', 'c) did', 'd) done'],
+            correctAnswer: 'b',
+            explanation: "We use 'doing' (present continuous) to ask about what someone is doing at the present moment. The structure is 'am/is/are + verb-ing'."
+          },
+          {
+            type: 'dropdown',
+            question: "She _____ her homework at the moment.",
+            options: ['is doing', 'are doing', 'am doing', 'does'],
+            correctAnswer: 'is doing',
+            explanation: "We use 'is doing' with 'she' (third person singular). 'At the moment' indicates an action happening now."
+          },
+          {
+            type: 'fill-in',
+            question: "We _____ (not watch) TV right now.",
+            correctAnswer: "aren't watching",
+            explanation: "For negative present continuous, we use 'am not/isn't/aren't + verb-ing'. 'Aren't watching' is correct for 'we'."
+          },
+          {
+            type: 'multiple-choice',
+            question: "Which sentence describes a temporary situation?",
+            options: ['a) I live in London', 'b) I am living in London', 'c) I lived in London', 'd) I will live in London'],
+            correctAnswer: 'b',
+            explanation: "Option b indicates a temporary situation. Present continuous can be used for temporary situations, while 'live' in simple present suggests a permanent state."
+          }
+        ]
+      },
+      {
+        id: 'past-perfect',
+        name: 'Past Perfect',
+        icon: 'layers',
+        description: 'Actions completed before another past action',
+        questions: [
+          {
+            type: 'multiple-choice',
+            question: "By the time I arrived, they _____ already left.",
+            options: ['a) have', 'b) had', 'c) has', 'd) having'],
+            correctAnswer: 'b',
+            explanation: "We use 'had left' (past perfect) to show that one action (leaving) happened before another past action (arriving). 'By the time' indicates this sequence."
+          },
+          {
+            type: 'fill-in',
+            question: "She _____ (finish) her homework before her friends arrived.",
+            correctAnswer: "had finished",
+            explanation: "We use 'had finished' (past perfect) to show that finishing homework happened before the friends arrived (past simple)."
+          },
+          {
+            type: 'dropdown',
+            question: "I realized I _____ my keys at home.",
+            options: ['had left', 'have left', 'has left', 'was left'],
+            correctAnswer: 'had left',
+            explanation: "We use 'had left' (past perfect) because leaving the keys happened before realizing (past simple)."
+          },
+          {
+            type: 'fill-in',
+            question: "They _____ (not see) that movie before last night.",
+            correctAnswer: "hadn't seen",
+            explanation: "We use 'hadn't seen' (past perfect negative) to show that not seeing the movie was true up until last night (past simple)."
+          },
+          {
+            type: 'multiple-choice',
+            question: "Which sentence shows the correct order of events?",
+            options: ['a) After I had eaten, I went to bed', 'b) After I went to bed, I had eaten', 'c) After I eat, I went to bed', 'd) After I had eat, I went to bed'],
+            correctAnswer: 'a',
+            explanation: "Option a is correct. Past perfect ('had eaten') shows the first action, and past simple ('went') shows the second action that happened after."
+          }
+        ]
+      },
+      {
+        id: 'future-tenses',
+        name: 'Future Tenses',
+        icon: 'arrow-right-circle',
+        description: 'Will, going to, and future forms',
+        questions: [
+          {
+            type: 'dropdown',
+            question: "I am _____ to visit Paris next summer.",
+            options: ['going', 'will', 'go', 'went'],
+            correctAnswer: 'going',
+            explanation: "We use 'am going to' for planned future actions. 'Next summer' indicates a future time, and visiting Paris is a plan or intention."
+          },
+          {
+            type: 'multiple-choice',
+            question: "Look at those clouds! It _____ rain.",
+            options: ['a) will', 'b) is going to', 'c) goes to', 'd) going'],
+            correctAnswer: 'b',
+            explanation: "We use 'is going to' when we can see evidence in the present (dark clouds) that something will happen. This shows prediction based on present evidence."
+          },
+          {
+            type: 'fill-in',
+            question: "By next year, she _____ (complete) her degree.",
+            correctAnswer: "will have completed",
+            explanation: "We use 'will have completed' (future perfect) to describe an action that will be finished before a specific time in the future ('by next year')."
+          },
+          {
+            type: 'dropdown',
+            question: "The train _____ at 3 PM tomorrow.",
+            options: ['leaves', 'will leave', 'is leaving', 'left'],
+            correctAnswer: 'leaves',
+            explanation: "We use present simple ('leaves') for scheduled future events, like timetables, programs, and fixed schedules."
+          },
+          {
+            type: 'multiple-choice',
+            question: "I promise I _____ help you with your homework.",
+            options: ['a) am going to', 'b) will', 'c) going to', 'd) am'],
+            correctAnswer: 'b',
+            explanation: "We use 'will' for spontaneous decisions, promises, offers, and predictions. 'I promise' indicates a commitment, so 'will' is appropriate."
+          }
+        ]
+      },
+      {
+        id: 'conditionals',
+        name: 'Conditionals',
+        icon: 'git-branch',
+        description: 'If clauses and conditional sentences',
+        questions: [
+          {
+            type: 'fill-in',
+            question: "If it _____ tomorrow, we will cancel the picnic.",
+            correctAnswer: "rains",
+            explanation: "In first conditional sentences (if + present simple, will + infinitive), we use the present simple tense in the 'if' clause, even though we're talking about the future."
+          },
+          {
+            type: 'multiple-choice',
+            question: "If I _____ rich, I would travel the world.",
+            options: ['a) am', 'b) was', 'c) were', 'd) will be'],
+            correctAnswer: 'c',
+            explanation: "We use 'were' (not 'was') in second conditional sentences for all subjects. This is an unreal or hypothetical situation in the present."
+          },
+          {
+            type: 'dropdown',
+            question: "If I _____ harder, I would have passed the exam.",
+            options: ['study', 'studied', 'had studied', 'will study'],
+            correctAnswer: 'had studied',
+            explanation: "We use 'had studied' (past perfect) in the 'if' clause of third conditional sentences, which talk about unreal situations in the past."
+          },
+          {
+            type: 'fill-in',
+            question: "If you heat water to 100°C, it _____ (boil).",
+            correctAnswer: "boils",
+            explanation: "We use present simple in both clauses of zero conditional sentences, which describe general truths and scientific facts."
+          },
+          {
+            type: 'multiple-choice',
+            question: "Which sentence is a first conditional?",
+            options: ['a) If I were you, I would go', 'b) If it rains, I will stay home', 'c) If I had known, I would have come', 'd) If water freezes, it becomes ice'],
+            correctAnswer: 'b',
+            explanation: "Option b is a first conditional (if + present simple, will + infinitive). It describes a real possibility in the future."
+          }
+        ]
+      }
+    ];
+
+    let currentCategory = null;
+    let currentQuestions = [];
+    let userAnswers = {};
+    let hasCheckedAnswers = false;
+
+    // Render categories
+    function renderCategories() {
+      categoriesContainer.innerHTML = '';
+      categories.forEach(category => {
+        const categoryCard = document.createElement('div');
+        categoryCard.className = 'category-card';
+        categoryCard.innerHTML = `
+          <div class="category-icon">
+            <i data-feather="${category.icon}"></i>
+          </div>
+          <div class="category-title">${category.name}</div>
+          <div class="category-description">${category.description}</div>
+        `;
+        categoryCard.addEventListener('click', () => openCategory(category));
+        categoriesContainer.appendChild(categoryCard);
+      });
+      feather.replace();
+    }
+
+    // Open a category
+    function openCategory(category) {
+      currentCategory = category;
+      currentQuestions = category.questions;
+      categoriesScreen.style.display = 'none';
+      lessonScreen.style.display = 'block';
+      lessonTitle.textContent = category.name;
+      renderQuestions();
+      updateScores();
+      feather.replace();
+    }
+
+    // Go back to categories
+    function backToCategories() {
+      categoriesScreen.style.display = 'block';
+      lessonScreen.style.display = 'none';
+      currentCategory = null;
+      currentQuestions = [];
+      userAnswers = {};
+      hasCheckedAnswers = false;
+    }
+
+    // Render questions based on type
+    function renderQuestions() {
+      questionsContainer.innerHTML = '';
+      userAnswers = {};
+      hasCheckedAnswers = false;
+
+      currentQuestions.forEach((q, index) => {
+        const questionDiv = document.createElement('div');
+        questionDiv.className = 'question-item';
+
+        if (q.type === 'fill-in') {
+          questionDiv.innerHTML = `
+            <div class="question-text">${index + 1}. ${q.question}</div>
+            <input 
+              type="text" 
+              class="question-input" 
+              id="question-${index}"
+              placeholder="Type your answer here..."
+              data-index="${index}"
+            />
+            <div class="explanation" id="explanation-${index}"></div>
+          `;
+        } else if (q.type === 'multiple-choice') {
+          const optionsHtml = q.options.map((option, optIndex) => {
+            const optionLetter = String.fromCharCode(97 + optIndex); // a, b, c, d
+            return `
+              <label class="option-label" id="option-${index}-${optIndex}">
+                <input type="radio" name="question-${index}" value="${optionLetter}" class="option-radio" data-index="${index}">
+                ${option}
+              </label>
+            `;
+          }).join('');
+          
+          questionDiv.innerHTML = `
+            <div class="question-text">${index + 1}. ${q.question}</div>
+            <div class="options-container">
+              ${optionsHtml}
+            </div>
+            <div class="explanation" id="explanation-${index}"></div>
+          `;
+        } else if (q.type === 'dropdown') {
+          const optionsHtml = q.options.map((option, optIndex) => {
+            return `<div class="custom-dropdown-option" data-value="${option}" data-question="${index}">${option}</div>`;
+          }).join('');
+          
+          questionDiv.innerHTML = `
+            <div class="question-text">${index + 1}. ${q.question}</div>
+            <div class="custom-dropdown" id="dropdown-${index}">
+              <div class="custom-dropdown-trigger" id="dropdown-trigger-${index}" data-index="${index}" tabindex="0">
+                <span class="dropdown-value dropdown-placeholder">Select an answer...</span>
+                <i data-feather="chevron-down" class="dropdown-arrow"></i>
+              </div>
+              <div class="custom-dropdown-menu" id="dropdown-menu-${index}">
+                ${optionsHtml}
+              </div>
+            </div>
+            <div class="explanation" id="explanation-${index}"></div>
+          `;
+        }
+
+        questionsContainer.appendChild(questionDiv);
+
+        // Add event listeners based on question type
+        if (q.type === 'fill-in') {
+          const input = document.getElementById(`question-${index}`);
+          input.addEventListener('input', () => {
+            if (hasCheckedAnswers) {
+              checkSingleAnswer(index);
+            }
+          });
+        } else if (q.type === 'multiple-choice') {
+          const radios = document.querySelectorAll(`input[name="question-${index}"]`);
+          radios.forEach(radio => {
+            radio.addEventListener('change', () => {
+              if (hasCheckedAnswers) {
+                checkSingleAnswer(index);
+              }
+            });
+          });
+        } else if (q.type === 'dropdown') {
+          setupCustomDropdown(index);
+        }
+      });
+      feather.replace();
+    }
+
+    // Setup custom dropdown
+    function setupCustomDropdown(index) {
+      const trigger = document.getElementById(`dropdown-trigger-${index}`);
+      const menu = document.getElementById(`dropdown-menu-${index}`);
+      const options = menu.querySelectorAll('.custom-dropdown-option');
+      let selectedValue = '';
+
+      // Toggle dropdown on trigger click
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = menu.classList.contains('show');
+        // Close all other dropdowns first
+        document.querySelectorAll('.custom-dropdown-menu.show').forEach(m => {
+          if (m !== menu) {
+            m.classList.remove('show');
+            const t = m.previousElementSibling;
+            if (t) t.classList.remove('open');
+          }
+        });
+        if (!isOpen) {
+          menu.classList.add('show');
+          trigger.classList.add('open');
+        } else {
+          menu.classList.remove('show');
+          trigger.classList.remove('open');
+        }
+      });
+
+      // Handle keyboard navigation
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          trigger.click();
+        }
+      });
+
+      // Handle option selection
+      options.forEach(option => {
+        option.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedValue = option.getAttribute('data-value');
+          const valueSpan = trigger.querySelector('.dropdown-value');
+          valueSpan.textContent = selectedValue;
+          valueSpan.classList.remove('dropdown-placeholder');
+          
+          // Update selected state
+          options.forEach(opt => opt.classList.remove('selected'));
+          option.classList.add('selected');
+          
+          // Close dropdown
+          menu.classList.remove('show');
+          trigger.classList.remove('open');
+          
+          // Store answer
+          userAnswers[index] = selectedValue.toLowerCase();
+          
+          // Check answer if already checked
+          if (hasCheckedAnswers) {
+            checkSingleAnswer(index);
+          }
+          
+          // Update icons
+          feather.replace();
+        });
+      });
+
+    }
+
+    // Close all open dropdowns
+    function closeAllDropdowns() {
+      document.querySelectorAll('.custom-dropdown-menu.show').forEach(menu => {
+        menu.classList.remove('show');
+      });
+      document.querySelectorAll('.custom-dropdown-trigger.open').forEach(trigger => {
+        trigger.classList.remove('open');
+      });
+    }
+
+    // Get user answer for a question
+    function getUserAnswer(index) {
+      const q = currentQuestions[index];
+      if (q.type === 'fill-in') {
+        return document.getElementById(`question-${index}`).value.trim().toLowerCase();
+      } else if (q.type === 'multiple-choice') {
+        const selected = document.querySelector(`input[name="question-${index}"]:checked`);
+        return selected ? selected.value.toLowerCase() : '';
+      } else if (q.type === 'dropdown') {
+        const trigger = document.getElementById(`dropdown-trigger-${index}`);
+        const valueSpan = trigger.querySelector('.dropdown-value');
+        if (valueSpan && !valueSpan.classList.contains('dropdown-placeholder')) {
+          return valueSpan.textContent.trim().toLowerCase();
+        }
+        return '';
+      }
+      return '';
+    }
+
+    // Check all answers
+    function checkAllAnswers() {
+      closeAllDropdowns(); // Close any open dropdowns
+      hasCheckedAnswers = true;
+      let points = 0;
+      let mistakes = 0;
+      const totalQuestions = currentQuestions.length;
+
+      currentQuestions.forEach((q, index) => {
+        const userAnswer = getUserAnswer(index);
+        const correctAnswer = q.correctAnswer.toLowerCase();
+        const explanation = document.getElementById(`explanation-${index}`);
+        
+        userAnswers[index] = userAnswer;
+
+        const isCorrect = userAnswer === correctAnswer;
+
+        if (isCorrect && userAnswer !== '') {
+          points++;
+          // Mark as correct
+          if (q.type === 'fill-in') {
+            const input = document.getElementById(`question-${index}`);
+            input.classList.remove('incorrect');
+            input.classList.add('correct');
+          } else if (q.type === 'multiple-choice') {
+            const selectedLabel = document.querySelector(`input[name="question-${index}"]:checked`)?.closest('.option-label');
+            if (selectedLabel) {
+              selectedLabel.classList.remove('incorrect');
+              selectedLabel.classList.add('correct');
+            }
+          } else if (q.type === 'dropdown') {
+            const trigger = document.getElementById(`dropdown-trigger-${index}`);
+            trigger.classList.remove('incorrect');
+            trigger.classList.add('correct');
+          }
+          explanation.classList.remove('incorrect');
+          explanation.classList.add('correct');
+          explanation.textContent = `✓ Correct! ${q.explanation}`;
+        } else if (userAnswer !== '') {
+          mistakes++;
+          // Mark as incorrect
+          if (q.type === 'fill-in') {
+            const input = document.getElementById(`question-${index}`);
+            input.classList.remove('correct');
+            input.classList.add('incorrect');
+          } else if (q.type === 'multiple-choice') {
+            const selectedLabel = document.querySelector(`input[name="question-${index}"]:checked`)?.closest('.option-label');
+            if (selectedLabel) {
+              selectedLabel.classList.remove('correct');
+              selectedLabel.classList.add('incorrect');
+            }
+          } else if (q.type === 'dropdown') {
+            const trigger = document.getElementById(`dropdown-trigger-${index}`);
+            trigger.classList.remove('correct');
+            trigger.classList.add('incorrect');
+          }
+          explanation.classList.remove('correct');
+          explanation.classList.add('incorrect');
+          explanation.textContent = `✗ Incorrect. The correct answer is "${q.correctAnswer}". ${q.explanation}`;
+        }
+        if (userAnswer !== '') {
+          explanation.classList.add('show');
+        }
+      });
+
+      updateScores(points, mistakes, totalQuestions);
+    }
+
+    // Check single answer (for real-time feedback after initial check)
+    function checkSingleAnswer(index) {
+      const q = currentQuestions[index];
+      const userAnswer = getUserAnswer(index);
+      const correctAnswer = q.correctAnswer.toLowerCase();
+      const explanation = document.getElementById(`explanation-${index}`);
+
+      const isCorrect = userAnswer === correctAnswer;
+
+      // Reset all styling first
+      if (q.type === 'fill-in') {
+        const input = document.getElementById(`question-${index}`);
+        input.classList.remove('correct', 'incorrect');
+        if (isCorrect && userAnswer !== '') {
+          input.classList.add('correct');
+        } else if (userAnswer !== '') {
+          input.classList.add('incorrect');
+        }
+      } else if (q.type === 'multiple-choice') {
+        document.querySelectorAll(`input[name="question-${index}"]`).forEach(radio => {
+          const label = radio.closest('.option-label');
+          label.classList.remove('correct', 'incorrect');
+          if (radio.checked) {
+            if (isCorrect) {
+              label.classList.add('correct');
+            } else {
+              label.classList.add('incorrect');
+            }
+          }
+        });
+      } else if (q.type === 'dropdown') {
+        const trigger = document.getElementById(`dropdown-trigger-${index}`);
+        trigger.classList.remove('correct', 'incorrect');
+        if (isCorrect && userAnswer !== '') {
+          trigger.classList.add('correct');
+        } else if (userAnswer !== '') {
+          trigger.classList.add('incorrect');
+        }
+      }
+
+      explanation.classList.remove('correct', 'incorrect', 'show');
+      if (userAnswer !== '') {
+        if (isCorrect) {
+          explanation.classList.add('correct', 'show');
+          explanation.textContent = `✓ Correct! ${q.explanation}`;
+        } else {
+          explanation.classList.add('incorrect', 'show');
+          explanation.textContent = `✗ Incorrect. The correct answer is "${q.correctAnswer}". ${q.explanation}`;
+        }
+      }
+
+      // Recalculate scores
+      let points = 0;
+      let mistakes = 0;
+      currentQuestions.forEach((q, idx) => {
+        const userAns = getUserAnswer(idx);
+        const correctAns = q.correctAnswer.toLowerCase();
+        const isCorrectQ = userAns === correctAns;
+        if (isCorrectQ && userAns !== '') {
+          points++;
+        } else if (userAns !== '') {
+          mistakes++;
+        }
+      });
+      updateScores(points, mistakes, currentQuestions.length);
+    }
+
+    // Update score display
+    function updateScores(points = 0, mistakes = 0, total = currentQuestions.length || 0) {
+      const percentage = total > 0 ? Math.round((points / total) * 100) : 0;
+      if (pointsDisplay) pointsDisplay.textContent = points;
+      if (percentageDisplay) percentageDisplay.textContent = `${percentage}%`;
+      if (mistakesDisplay) mistakesDisplay.textContent = mistakes;
+    }
+
+    // Reset lesson
+    function resetLesson() {
+      if (currentQuestions.length > 0) {
+        hasCheckedAnswers = false;
+        renderQuestions();
+        updateScores();
+      }
+    }
+
+    // Show lessons section
+    function showLessons() {
+      hero.style.display = 'none';
+      lessonsSection.classList.add('active');
+      categoriesScreen.style.display = 'block';
+      lessonScreen.style.display = 'none';
+      renderCategories();
+      feather.replace();
+    }
+
+    // Hide lessons and show home
+    function hideLessons() {
+      lessonsSection.classList.remove('active');
+      hero.style.display = '';
+      backToCategories();
+    }
+
+    // Global click handler to close dropdowns when clicking outside (only add once)
+    document.addEventListener('click', (e) => {
+      // Check if click is outside any dropdown
+      if (!e.target.closest('.custom-dropdown')) {
+        closeAllDropdowns();
+      }
+    });
+
+    // Event listeners
+    if (showLessonsBtn) showLessonsBtn.addEventListener('click', showLessons);
+    if (backToHomeBtn) backToHomeBtn.addEventListener('click', hideLessons);
+    if (backToCategoriesBtn) backToCategoriesBtn.addEventListener('click', backToCategories);
+    if (checkAnswersBtn) checkAnswersBtn.addEventListener('click', checkAllAnswers);
+    if (resetLessonBtn) resetLessonBtn.addEventListener('click', resetLesson);
+
+    // Initialize icons for lessons button
+    feather.replace();
+  </script>
+</body>
+</html>
